@@ -5,7 +5,22 @@ export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin/", "/checkout/", "/cart/", "/account/"] },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    rules: {
+      userAgent: "*",
+      allow: ["/", "/about/", "/contact/"],
+      disallow: [
+        "/admin/",
+        "/checkout/",
+        "/cart/",
+        "/account/",
+        "/wishlist/",
+        "/search/",
+        "/collections/",
+        "/products/",
+        "/track-order/",
+        "/order-confirmation/",
+      ],
+    },
+    ...(SITE_URL ? { sitemap: `${SITE_URL}/sitemap.xml` } : {}),
   };
 }

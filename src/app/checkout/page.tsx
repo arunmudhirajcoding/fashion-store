@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { CheckoutForm } from "@/components/checkout/checkout-form";
+import { ContentPage } from "@/components/pages/content-page";
 
-export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
+export const metadata: Metadata = { title: "Ordering information", robots: { index: false } };
 
 export default function CheckoutPage() {
   return (
-    <>
-      <h1 className="sr-only">Checkout</h1>
-      <CheckoutForm />
-    </>
+    <ContentPage eyebrow="Vasavi Shopping Mall" title="Checkout is not enabled" intro="This preview does not accept orders or payments.">
+      <p>Prices, availability, delivery, payment, and return details must be confirmed by the store before online ordering can be switched on.</p>
+    </ContentPage>
   );
 }

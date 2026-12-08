@@ -5,7 +5,7 @@ import { getLenis, gsap, prefersReducedMotion, useGSAP } from "@/lib/motion";
 import { INTRO_SESSION_KEY } from "@/lib/intro";
 import { useUI } from "@/lib/store/ui";
 
-const WORD = "FASHION.STORE";
+const WORD = "VASAVI";
 
 /** Brand intro: letters rise, a counter runs to 100, then a curtain lifts. */
 export function Preloader() {
@@ -72,8 +72,8 @@ export function Preloader() {
       className="preloader fixed inset-0 z-[100] flex flex-col justify-between bg-ink p-6 text-paper [clip-path:inset(0%)] sm:p-10"
     >
       <div className="flex justify-between text-[11px] font-semibold tracking-[0.2em] text-paper/60 uppercase">
-        <span>Singapore</span>
-        <span>SS26 Collection</span>
+        <span>Godavarikhani · Telangana</span>
+        <span>Saree style stories</span>
       </div>
       <p className="flex justify-center overflow-hidden font-display text-[10vw] leading-none sm:text-[7vw]">
         {WORD.split("").map((ch, i) => (
@@ -84,7 +84,7 @@ export function Preloader() {
       </p>
       <div>
         <div className="flex items-end justify-between">
-          <span className="text-[11px] font-semibold tracking-[0.2em] text-paper/60 uppercase">Loading the drop</span>
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-paper/60 uppercase">Entering the story</span>
           <span data-counter className="font-display text-4xl tabular-nums sm:text-5xl">
             000
           </span>

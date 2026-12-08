@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { AccountPage } from "@/components/account/account-page";
+import { ContentPage } from "@/components/pages/content-page";
 
-export const metadata: Metadata = { title: "My account", robots: { index: false } };
+export const metadata: Metadata = { title: "Account information", robots: { index: false } };
 
-export default function Page() {
+export default function AccountRoute() {
   return (
-    <Suspense fallback={<div className="min-h-[60vh]" />}>
-      <AccountPage />
-    </Suspense>
+    <ContentPage eyebrow="Vasavi Shopping Mall" title="Account access is not enabled" intro="This visual preview does not create customer accounts or store order history.">
+      <p>Contact the store directly for current product and service information.</p>
+    </ContentPage>
   );
 }
