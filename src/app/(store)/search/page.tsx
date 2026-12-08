@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { SearchPage } from "@/components/pages/search-page";
+import { ContentPage } from "@/components/pages/content-page";
 
-export const metadata: Metadata = { title: "Search", robots: { index: false } };
+export const metadata: Metadata = { title: "Catalog information", robots: { index: false } };
 
-export default function Page() {
+export default function SearchRoute() {
   return (
-    <Suspense fallback={<div className="min-h-[60vh]" />}>
-      <SearchPage />
-    </Suspense>
+    <ContentPage eyebrow="Vasavi Shopping Mall" title="Catalog information" intro="Product search will be available when verified inventory is added.">
+      <p>For current product availability, contact Vasavi Shopping Mall through its official Instagram profile.</p>
+    </ContentPage>
   );
 }

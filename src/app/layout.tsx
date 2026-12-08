@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { INTRO_GATE_SCRIPT } from "@/lib/intro";
 import { SITE_URL } from "@/lib/site";
@@ -10,37 +10,38 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
-  weight: "400",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
   title: {
-    default: "Fashion Store — Trend-led fashion for women & men in Singapore",
-    template: "%s | Fashion Store",
+    default: "Vasavi Shopping Mall | Saree Style Stories",
+    template: "%s | Vasavi Shopping Mall",
   },
   description:
-    "Shop the latest dresses, denim, hoodies and jackets for women and men. Free islandwide delivery over S$80 and Cash on Delivery across Singapore.",
+    "Explore saree styling inspiration from Vasavi Shopping Mall in Godavarikhani, Telangana. Visual concepts are editorial and do not represent verified products or availability.",
   openGraph: {
     type: "website",
-    siteName: "Fashion Store",
-    locale: "en_SG",
+    siteName: "Vasavi Shopping Mall",
+    locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#542236",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en-SG"
-      className={`${inter.variable} ${archivoBlack.variable} antialiased`}
+      lang="en-IN"
+      className={`bg-paper ${inter.variable} ${cormorant.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

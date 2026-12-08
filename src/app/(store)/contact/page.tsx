@@ -1,39 +1,31 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { ContactForm } from "@/components/pages/contact-form";
+import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { InstagramIcon } from "@/components/ui/social-icons";
 import { ContentPage } from "@/components/pages/content-page";
-import { DEFAULT_SETTINGS } from "@/lib/store/settings";
 
 export const metadata: Metadata = {
-  title: "Contact us",
-  description: "Questions about an order, sizing or returns? Our Singapore team is here to help.",
+  title: "Contact Vasavi Shopping Mall",
+  description: "Contact Vasavi Shopping Mall in Godavarikhani, Telangana, through its official Instagram profile.",
 };
-
-const DETAILS = [
-  { icon: Mail, label: "Email", value: DEFAULT_SETTINGS.contactEmail },
-  { icon: Phone, label: "Phone / WhatsApp", value: DEFAULT_SETTINGS.contactPhone },
-  { icon: Clock, label: "Hours", value: "Mon – Sat, 10am – 7pm SGT" },
-  { icon: MapPin, label: "Studio", value: "Singapore (online only)" },
-];
 
 export default function ContactPage() {
   return (
-    <ContentPage eyebrow="We're here to help" title="Contact us" intro="We usually reply within one business day." wide>
-      <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <ul className="space-y-6">
-          {DETAILS.map(({ icon: Icon, label, value }) => (
-            <li key={label} className="flex gap-4">
-              <span className="grid size-11 shrink-0 place-items-center bg-soft">
-                <Icon className="size-5" strokeWidth={1.6} />
-              </span>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em]">{label}</p>
-                <p className="mt-1 text-sm text-ink/75">{value}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <ContactForm />
+    <ContentPage eyebrow="Vasavi Shopping Mall" title="Let’s connect" intro="For real product availability and store details, contact the team directly." wide>
+      <div className="mx-auto grid max-w-4xl gap-8 border-y border-line py-8 sm:grid-cols-2 sm:gap-12 sm:py-12">
+        <div>
+          <MapPin className="size-5 text-accent" aria-hidden="true" />
+          <h2 className="mt-4 font-serif text-2xl text-ink">Find us</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Godavarikhani, Telangana, India. A street address and opening hours have not been confirmed for this preview.</p>
+        </div>
+        <div>
+          <InstagramIcon className="size-5 text-accent" aria-hidden="true" />
+          <h2 className="mt-4 font-serif text-2xl text-ink">Instagram</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">Use the official Vasavi Shopping Mall profile for current store updates and product enquiries.</p>
+          <Link href="https://www.instagram.com/vasavishoppingmallgdk/" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-wine underline underline-offset-4">
+            @vasavishoppingmallgdk <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
       </div>
     </ContentPage>
   );
